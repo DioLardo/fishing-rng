@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fishing RNG</title>
+
+<style>
+
+  .youtube-link {
+  display: inline-block;
+  margin-top: 15px;
+}
+
+.youtube-icon {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  transition: 0.2s;
+}
+
+.youtube-icon:active {
+  transform: scale(0.85);
+}
+
+  .baris-umpan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 15px 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.redeem-card {
+  background: linear-gradient(145deg, #192d4b, #101b2d);
+  border: 2px solid #2879ff;
+  border-radius: 20px;
+  padding: 25px 15px;
+  margin: 25px 10px;
+  box-shadow: 0 0 15px #087bff55;
+}
+
+.redeem-icon {
+  font-size: 55px;
+  margin-bottom: 5px;
+}
+
+.redeem-card h2 {
+  color: #55baff;
+  margin: 5px 0;
+  font-size: 25px;
+}
+
+.redeem-card p {
+  color: #b9cce5;
+  font-size: 14px;
+}
+
+.redeem-card input {
+  width: 85%;
+  box-sizing: border-box;
+  padding: 15px;
+  margin: 15px 0;
+  border: 2px solid #368cff;
+  border-radius: 12px;
+  background: #0b1729;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  outline: none;
+}
+
+.redeem-card input:focus {
+  border-color: #a45bff;
+  box-shadow: 0 0 10px #914dff;
+}
+
+.redeem-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #087bff, #873cff);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.redeem-button:active {
+  transform: scale(0.97);
+}
+
+.hasil-redeem {
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+img {
+  display: block;
+  margin: auto;
+  width: 300px;
+}
+  
+body {
+  background-color: #101b2d;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+
+
+/* TOMBOL */
+button {
+  width: 88%;
+  padding: 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #087bff, #873cff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px #087bff44;
+  transition: 0.2s;
+}
+
+button:active {
+  background: orange;
+  transform: scale(0.97);
+}
+
+/* MENU UTAMA */
+#menuUtama {
+  padding: 10px 0;
+}
+
+#menuUtama h1 {
+  margin: 10px 0;
+}
+
+#menuUtama h2 {
+  margin: 12px 0;
+}
+
+#menuUtama h4 {
+  margin: 10px 0;
+}
+
+#menuUtama p {
+  margin: 8px 0;
+}
+
+
+button:hover {
+  background-color: orange;
+}
+
+.menu {
+  display: none;
+  padding-top: 40px;
+}
+
+#menuArea {
+  display: none;
+}
+
+#layarMancing {
+  display: none;
+  text-align: center;
+  padding-top: 100px;
+}
+
+.pancing {
+  font-size: 90px;
+  animation: goyang 1s infinite alternate;
+}
+
+.ikan {
+  font-size: 60px;
+  animation: berenang 1.5s infinite alternate;
+}
+  
+.update-card {
+  background: linear-gradient(145deg, #192d4b, #101b2d);
+  border: 2px solid #2879ff;
+  border-radius: 20px;
+  padding: 20px 15px;
+  margin: 20px 10px;
+  box-shadow: 0 0 15px #087bff55;
+}
+
+.update-icon {
+  font-size: 50px;
+}
+
+.update-card h2 {
+  color: #55baff;
+}
+
+.update-card > p {
+  color: #b9cce5;
+}
+
+.update-version {
+  background: linear-gradient(90deg, #087bff, #873cff);
+  border-radius: 12px;
+  padding: 10px;
+  margin: 20px 0;
+}
+
+.update-version h2 {
+  color: white;
+  margin: 5px;
+}
+
+.update-version p {
+  color: #e4d8ff;
+  margin: 5px;
+}
+
+.update-content {
+  background: #0b1729;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: left;
+}
+
+.update-content h3 {
+  color: #55baff;
+  border-bottom: 1px solid #2879ff;
+  padding-bottom: 8px;
+  margin-top: 20px;
+}
+
+.update-content p {
+  color: #d5e5ff;
+  font-size: 14px;
+  margin: 13px 0;
+}
+
+.update-footer {
+  color: #55baff !important;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+
+@keyframes goyang {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
+
+@keyframes berenang {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(40px); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musik" loop>
+  <source src="DawnMusic.mp3" type="audio/mpeg">
+</audio>
+  
+  <img src="logo.png" width="300">
+
+<script>
+  document.getElementById("musik").volume = 0.5;
+let hasilIkan = "";
+let coins = 20;
+let umpanb = 1;
+let umpans = 1;
+let luck = 1;
+let ikanbiasa = 0;
+let ikanlele = 0;
+let ikanhiu = 0;
+let nagaair = 0;
+
+// UPDATE TAMPILAN
+function updateTampilan() {
+  document.getElementById("coins").innerText = coins;
+  document.getElementById("umpanb").innerText = umpanb;
+  document.getElementById("umpans").innerText = umpans;
+  document.getElementById("ikanbiasa").innerText = ikanbiasa;
+  document.getElementById("ikanhiu").innerText = ikanhiu;
+  document.getElementById("nagaair").innerText = nagaair;
+  document.getElementById("luck").innerText = luck;
+  simpanData();
+}
+
+// SISTEM MENU
+function bukaMenu(id) {
+  document.getElementById("menuUtama").style.display = "none";
+  document.getElementById("menuArea").style.display = "block";
+
+  let menus = document.querySelectorAll(".menu");
+
+  menus.forEach(function(menu) {
+    menu.style.display = "none";
+  });
+
+  document.getElementById(id).style.display = "block";
+  document.getElementById("pesanMenu").innerText = "";
+}
+
+function kembaliMenu() {
+  document.getElementById("menuArea").style.display = "none";
+  document.getElementById("menuUtama").style.display = "block";
+}
+
+// TOKO
+function BeliBiasa() {
+  if (coins >= 10) {
+    coins -= 10;
+    umpanb++;
+    document.getElementById("pesanMenu").innerText = "Berhasil membeli Umpan Biasa!";
+    updateTampilan();
+  } else {
+    document.getElementById("pesanMenu").innerText = "Coins tidak cukup!";
+  }
+}
+
+function BeliBagus() {
+  if (coins >= 100) {
+    coins -= 100;
+    umpans++;
+    document.getElementById("pesanMenu").innerText = "Berhasil membeli Umpan Bagus!";
+    updateTampilan();
+  } else {
+    document.getElementById("pesanMenu").innerText = "Coins tidak cukup!";
+  }
+}
+
+function upgrade() {
+  if (coins >= 100) {
+    coins -= 100;
+    luck++;
+    document.getElementById("pesanMenu").innerText = "Upgrade Luck Berhasil!";
+    updateTampilan();
+  } else {
+    document.getElementById("pesanMenu").innerText = "Coins tidak cukup!";
+  }
+}
+
+// JUAL IKAN
+function jualBiasa() {
+  if (ikanbiasa > 0) {
+    ikanbiasa--;
+    coins += 15;
+    document.getElementById("pesanMenu").innerText = "Ikan Biasa terjual! +15 Coins";
+  } else {
+    document.getElementById("pesanMenu").innerText = "Ikan Biasa habis!";
+  }
+  updateTampilan();
+}
+  
+function jualLele(){
+  if (ikanlele > 0) {
+    ikanlele--
+    coins += 30;
+    document.getElementById("pesanMenu").innerText= "Ikan Lele Terjual! +30 Coins"
+  } else {
+    document.getElementById("pesanMenu").innerText= "Ikan Hiu Habis!"
+  }
+  updateTampilan()
+}
+
+function jualHiu() {
+  if (ikanhiu > 0) {
+    ikanhiu--;
+    coins += 50;
+    document.getElementById("pesanMenu").innerText = "Ikan Hiu terjual! +50 Coins";
+  } else {
+    document.getElementById("pesanMenu").innerText = "Ikan Hiu habis!";
+  }
+  updateTampilan();
+}
+
+function jualNaga() {
+  if (nagaair > 0) {
+    nagaair--;
+    coins += 100;
+    document.getElementById("pesanMenu").innerText = "Naga Air terjual! +100 Coins";
+  } else {
+    document.getElementById("pesanMenu").innerText = "Naga Air habis!";
+  }
+  updateTampilan();
+}
+
+// MANCING
+function mulaiMancing(jenis) {
+  if (jenis === "biasa" && umpanb < 1) {
+    document.getElementById("pesanMenu").innerText = "Umpan Biasa Habis!";
+    return;
+  }
+
+  if (jenis === "bagus" && umpans < 1) {
+    document.getElementById("pesanMenu").innerText = "Umpan Bagus Habis!";
+    return;
+  }
+
+  if (jenis === "biasa") {
+    umpanb--;
+  } else {
+    umpans--;
+  }
+
+  updateTampilan();
+
+  document.getElementById("menuArea").style.display = "none";
+  document.getElementById("layarMancing").style.display = "block";
+
+  setTimeout(function() {
+    let luckEfektif = luck;
+
+    if (jenis === "bagus") {
+      luckEfektif = luck * 2;
+    }
+
+    let bonus = Math.min(luckEfektif - 1, 39);
+    let batasBiasa = 70 - (bonus * 2);
+    let batasLele = 90 - (bonus * 2);
+    let batasHiu = 99 - bonus;
+    let roll = Math.random() * 100;
+
+    if (roll < batasBiasa) {
+      ikanbiasa++;
+      hasilIkan = "Dapat Ikan Biasa!";
+    } else if (roll < batasLele) {
+      ikanlele++;
+      hasilIkan = "Dapat Ikan Lele!";
+    } else if (roll < batasHiu) {
+      ikanhiu++;
+      hasilIkan = "Dapat Ikan Hiu!";
+      }
+     else {
+      nagaair++;
+      hasilIkan = "Dapat Naga Air!";
+    }
+
+    document.getElementById("hasil").innerText = hasilIkan;
+
+    updateTampilan();
+
+    document.getElementById("layarMancing").style.display = "none";
+    document.getElementById("menuUtama").style.display = "block";
+  }, 3000);
+}
+
+function ubahVolume(nilai) {
+  let musik = document.getElementById("musik");
+
+  musik.volume = nilai / 100;
+
+  document.getElementById("teksVolume").innerText =
+    "Volume: " + nilai + "%";
+}
+  
+let musikNyala = false;
+
+function toggleMusik() {
+  let musik = document.getElementById("musik");
+  let tombol = document.getElementById("tombolMusik");
+
+  if (musikNyala === false) {
+    musik.play();
+    musikNyala = true;
+    tombol.innerText = "🎵 MUSIK: ON";
+  } else {
+    musik.pause();
+    musikNyala = false;
+    tombol.innerText = "🎵 MUSIK: OFF";
+  }
+}
+
+let daftarHadiah = {
+  "IKANENAK": {
+    coins: 100,
+    luck: 0
+  },
+
+  "DEVELOPERBAIK": {
+    coins: 125,
+    luck: 0
+  },
+
+  "LUCKYFISH": {
+    coins: 0,
+    luck: 2
+  }
+};
+
+function redeemCode() {
+  let input = document.getElementById("inputCode");
+  let hasil = document.getElementById("hasilCode");
+
+  let kode = input.value.trim().toUpperCase();
+
+  let sudahDipakai = JSON.parse(
+    localStorage.getItem("kodeDipakai") || "[]"
+  );
+
+  if (!daftarHadiah[kode]) {
+    hasil.innerText = "Kode tidak valid!";
+    return;
+  }
+
+  if (sudahDipakai.includes(kode)) {
+    hasil.innerText = "Kode sudah dipakai!";
+    return;
+  }
+
+  let hadiah = daftarHadiah[kode];
+
+  coins += hadiah.coins;
+  luck += hadiah.luck;
+
+  sudahDipakai.push(kode);
+
+  localStorage.setItem(
+    "kodeDipakai",
+    JSON.stringify(sudahDipakai)
+  );
+
+  hasil.innerText = "Redeem berhasil! 🎉";
+
+  input.value = "";
+
+  updateTampilan();
+}
+
+function simpanData() {
+  let data = {
+    coins: coins,
+    luck: luck,
+    umpanb: umpanb,
+    umpans: umpans,
+    ikanbiasa: ikanbiasa,
+    ikanhiu: ikanhiu,
+    nagaair: nagaair
+  };
+
+  localStorage.setItem(
+    "saveFishingRNG",
+    JSON.stringify(data)
+  );
+
+  document.getElementById("pesanSave").innerText =
+    "Game berhasil disimpan! 💾";
+}
+
+  function loadData() {
+  let data = JSON.parse(
+    localStorage.getItem("saveFishingRNG")
+  );
+
+  if (data !== null) {
+    coins = data.coins;
+    luck = data.luck;
+    umpanb = data.umpanb;
+    umpans = data.umpans;
+    ikanbiasa = data.ikanbiasa;
+    ikanhiu = data.ikanhiu;
+    nagaair = data.nagaair;
+  }
+
+  updateTampilan();
+}
+
+function hapusSave() {
+  let yakin = confirm(
+    "Yakin ingin menghapus semua progress?"
+  );
+
+  if (yakin) {
+    localStorage.removeItem("saveFishingRNG");
+
+    localStorage.removeItem("kodeDipakai");
+
+    coins = 20;
+    luck = 1;
+    umpanb = 1;
+    umpans = 1;
+    ikanbiasa = 0;
+    ikanhiu = 0;
+    nagaair = 0;
+
+    updateTampilan();
+
+    document.getElementById("pesanSave").innerText =
+      "Save berhasil dihapus!";
+  }
+}
+
+  function ubahSapaan() {
+  let daftarSapaan = [
+    "Selamat Datang Di Game Mancing! 👋",
+    "Halo Angler! 🎣",
+    "Tips : Buka Lagu di Setting! Udah tau belum? 🎵",
+    "Ayo Cari Ikan Langka! 🐉",
+    "Semoga Beruntung Hari Ini! 🍀",
+    "Naga Air itu nyata? Ayo Buktikan!😼",
+    "Made by DioLardo. 😁",
+    "🎉 Selamat!! Code untuk mu (DEVELOPERBAIK) 🎉",
+    "Tips : Code yang sudah di claim, tidak bisa di claim lagi ya! 🙏",
+    "Game ini AutoSave Loh! Keren kan! 😎",
+    "Laporkan Bug di Channel DioLardo ya! 👾",
+    "Dapatkan Code Di Channel DioLardo! 🎁",
+    "Tips : Code bisa kadaluarsa, jadi buruan redeem!⌛",
+    "Legenda mengatakan, bahwa Naga Air itu nyata. 🐉"
+  ];
+
+  let acak = Math.floor(
+    Math.random() * daftarSapaan.length
+  );
+
+  document.getElementById("sapaan").innerText =
+    daftarSapaan[acak];
+}
+  
+</script>
+
+<!-- MENU UTAMA -->
+<div id="menuUtama">
+
+  <h1>Fishing RNG</h1>
+  <p id="sapaan">Selamat Datang Di Game Mancing!</p>
+
+  <h2>🪙 Coins: <span id="coins">20</span></h2>
+  <p>🍀 Luck: <span id="luck">1</span></p>
+
+  <h2 id="hasil">BELUM MANCING</h2>
+
+  <div class="baris-umpan">
+  <span>🎣 Umpan Biasa x<span id="umpanb">1</span></span>
+
+  <span>✨ Umpan Bagus x<span id="umpans">1</span></span>
+</div>
+
+  <button onclick="bukaMenu('menuMancing')">🎣 MANCING</button>
+  <button onclick="bukaMenu('menuToko')">🛒 TOKO</button>
+  <button onclick="bukaMenu('menuJual')">💰 JUAL IKAN</button>
+  <button onclick="bukaMenu('menuInventaris')">🎒 INVENTARIS</button>
+  <button onclick="bukaMenu('menuSetting')">
+  ⚙️ SETTING
+</button>
+  <button onclick="bukaMenu('menuTutorial')">📖 TUTORIAL</button>
+  <button onclick="bukaMenu('menuUpdate')">📜UPDATE INFO</button>
+    
+
+  <p>Version 1.0</p>
+  <p>Made by DioLardo</p>
+
+  <a href="https://youtube.com/@diolardo?si=iYNx6DlRMVhdxqSF"
+   target="_blank"
+   class="youtube-link">
+
+  <img src="youtube.png" class="youtube-icon">
+
+</a>
+<p>My Channel ↑↑↑</p>
+</div>
+
+<!-- AREA SEMUA MENU -->
+<div id="menuArea">
+
+  <p id="pesanMenu"></p>
+
+  <!-- MENU MANCING -->
+  <div id="menuMancing" class="menu">
+    <h1>== PILIH UMPAN ==</h1>
+
+    <button onclick="mulaiMancing('biasa')">
+      🎣 Umpan Biasa
+    </button>
+
+    <button onclick="mulaiMancing('bagus')">
+      ✨ Umpan Bagus
+    </button>
+
+    <button onclick="kembaliMenu()">Kembali</button>
+  </div>
+
+  <!-- MENU TOKO -->
+  <div id="menuToko" class="menu">
+    <h1>== TOKO MAKMUR ==</h1>
+
+    <h3>Coins: <span id="coinsToko">Gunakan Coins di menu utama</span></h3>
+
+    <button onclick="BeliBiasa()">Beli Umpan Biasa (10 Coins)</button>
+
+    <button onclick="BeliBagus()">Beli Umpan Bagus (100 Coins)</button>
+
+    <button onclick="upgrade()">Upgrade Luck (100 Coins)</button>
+
+    <button onclick="kembaliMenu()">Kembali</button>
+  </div>
+
+  <!-- MENU JUAL -->
+  <div id="menuJual" class="menu">
+    <h1>== JUAL IKAN ==</h1>
+
+    <button onclick="jualBiasa()">Jual Ikan Biasa (+15)</button>
+
+    <button onclick="jualLele()">Jual Ikan Lele (+30)</button>
+
+    <button onclick="jualHiu()">Jual Ikan Hiu (+50)</button>
+
+    <button onclick="jualNaga()">Jual Naga Air (+100)</button>
+
+    <button onclick="kembaliMenu()">Kembali</button>
+  </div>
+
+  <!-- MENU INVENTARIS -->
+  <div id="menuInventaris" class="menu">
+    <h1>== INVENTARIS IKAN ==</h1>
+
+    <h3>Ikan Biasa ×<span id="ikanbiasa">0</span></h3>
+    <h3>Ikan Lele x<span id="ikanlele">0</span></h3>
+    <h3>Ikan Hiu ×<span id="ikanhiu">0</span></h3>
+    <h3>Naga Air ×<span id="nagaair">0</span></h3>
+
+    <button onclick="kembaliMenu()">Kembali</button>
+  </div>
+
+  <!-- MENU MUSIC -->
+  <div id="menuSetting" class="menu">
+
+  <h2>⚙️ SETTING</h2>
+
+  <button onclick="toggleMusik()" id="tombolMusik">
+    🎵 MUSIK: OFF
+  </button>
+
+    <h3>🔊 VOLUME MUSIK</h3>
+
+<input
+  type="range"
+  id="volumeMusik"
+  min="0"
+  max="100"
+  value="50"
+  oninput="ubahVolume(this.value)"
+>
+
+<p id="teksVolume">Volume: 50%</p>
+
+    <div class="redeem-card">
+
+  <div class="redeem-icon">🎁</div>
+
+  <h2>REDEEM CENTER</h2>
+  <p>Masukkan kode hadiah untuk mendapatkan reward!</p>
+
+  <input
+    type="text"
+    id="inputCode"
+    placeholder="ENTER YOUR CODE..."
+    autocomplete="off"
+  >
+
+  <button class="redeem-button" onclick="redeemCode()">
+    🎁 CLAIM REWARD
+  </button>
+
+  <p id="hasilCode" class="hasil-redeem"></p>
+
+</div>
+<h3>💾 DATA GAME</h3>
+
+<button onclick="simpanData()">
+  SAVE GAME
+</button>
+
+<button onclick="hapusSave()">
+  🗑️ HAPUS SAVE
+</button>
+
+<p id="pesanSave"></p>
+
+    <button onclick="kembaliMenu()">
+    KEMBALI
+  </button>
+    
+</div>
+
+  <!-- MENU TUTORIAL -->
+  <div id="menuTutorial" class="menu">
+    <h1>== TUTORIAL ==</h1>
+
+    <h3>MANCING</h3>
+    <p>Pilih umpan biasa atau umpan bagus untuk memancing.</p>
+
+    <h3>TOKO</h3>
+    <p>Beli umpan dan upgrade Luck menggunakan Coins.</p>
+
+    <h3>JUAL IKAN</h3>
+    <p>Jual ikan yang sudah kamu dapatkan untuk memperoleh Coins.</p>
+
+    <h3>INFO RNG</h3>
+    <p>Ikan Biasa = 80%</p>
+    <p>Ikan Hiu = 18%</p>
+    <p>Naga Air = 2%</p>
+    <p>Umpan Bagus = x2 Luck</p>
+
+    <h3>SAVE</h3>
+    <p>Game ini AUTO SAVE!!!</p>
+
+    <h3>HAPUS SAVE</h3>
+    <p>Click setting dan click tombol "HAPUS SAVE"</p>
+
+    <h3>MUSIC</h3>
+    <p>Nyalakan Music di Tombol "SETTING"</p>
+
+    <p>Shtt..ini code rahasia.. ("IKANENAK")</p>
+
+    <h3>Made by DioLardo</h3>
+    <p>Thank you for playing!</p>
+
+    <button onclick="kembaliMenu()">Kembali</button>
+  </div>
+
+<!-- MENU UPDATE -->
+<div id="menuUpdate" class="menu">
+
+  <div class="update-card">
+
+    <div class="update-icon">📜</div>
+
+    <h2>UPDATE CENTER</h2>
+    <p>Fishing RNG - Changelog</p>
+
+    <div class="update-version">
+      <h2>🚀 Version 1.0 (Realease)</h2>
+      <p>Latest Update</p>
+    </div>
+
+    <div class="update-content">
+
+      <h3>✨ NEW FEATURES</h3>
+      
+      <p>📱 Game Published!!!</p>
+      <p>🎣 Sistem Mancing</p>
+      <p>🐟 Sistem Ikan Biasa, Hiu, dan Naga Air</p>
+      <p>🛒 Sistem Toko</p>
+      <p>💰 Sistem Jual Ikan</p>
+      <p>🎒 Sistem Inventaris</p>
+      <p>🍀 Sistem Upgrade Luck</p>
+      <p>🎁 Sistem Redeem Code</p>
+      <p>💾 Sistem Save & Auto Save</p>
+      <p>🎵 Musik dan Pengaturan Volume</p>
+
+      <h3>🔧 IMPROVEMENTS</h3>
+
+      <p>🎨 Tampilan menu diperbarui</p>
+      <p>⚙️ Menu Setting ditambahkan</p>
+
+      <h3>👨‍💻 DEVELOPER</h3>
+
+      <p>Made by DioLardo</p>
+
+    </div>
+
+    <p class="update-footer">
+      Thank you for playing Fishing RNG! 💙
+    </p>
+
+  </div>
+
+  <button onclick="kembaliMenu()">⬅ KEMBALI</button>
+
+</div>
+
+
+</div>
+
+<!-- LAYAR ANIMASI -->
+<div id="layarMancing">
+  <h1>Memancing...</h1>
+  <div class="pancing">🎣</div>
+  <div class="ikan">🐟</div>
+  <h3>Menunggu Ikan Menyambar...</h3>
+</div>
+<script>
+  loadData();
+  ubahSapaan();
+</script>
+</body>
+</html>
