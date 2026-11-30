@@ -258,11 +258,39 @@ button:hover {
   from { transform: translateX(-40px); }
   to { transform: translateX(40px); }
 }
+
+#teksBerjalan {
+  display: inline-block;
+  padding-left: 100%;
+  animation: jalanTeks 12s linear infinite;
+}
+
+@keyframes jalanTeks {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+  
 </style>
 </head>
 
 <body>
 
+<div id="pengumumanGlobal" style="
+  display:none;
+  overflow:hidden;
+  white-space:nowrap;
+  background:#153b70;
+  color:white;
+  padding:10px;
+  font-weight:bold;
+">
+  <span id="teksBerjalan"></span>
+</div>
+  
 <audio id="musik" loop>
   <source src="DawnMusic.mp3" type="audio/mpeg">
 </audio>
@@ -275,8 +303,9 @@ button:hover {
 >
 
 <script>
-  document.getElementById("musik").volume = 0.5;
+  
 let hasilIkan = "";
+let adminPassword = "";
 let coins = 20;
 let umpanb = 1;
 let umpans = 1;
@@ -286,7 +315,8 @@ let ikanlele = 0;
 let ikanhiu = 0;
 let nagaair = 0;
 
-  async function loginAdmin() {
+  
+async function loginAdmin() {
   let password = document.getElementById("adminPassword").value;
   let pesan = document.getElementById("adminPesan");
 
@@ -307,11 +337,18 @@ let nagaair = 0;
       return;
     }
 
+    adminPassword = password;
+
     pesan.innerText = "LOGIN BERHASIL! 🎉";
+
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+
   } catch (error) {
     pesan.innerText = "Gagal menghubungi server!";
   }
 }
+
 
   let jumlahKlikLogo = 0;
 let waktuKlikLogo;
@@ -340,6 +377,7 @@ function updateTampilan() {
   document.getElementById("umpanb").innerText = umpanb;
   document.getElementById("umpans").innerText = umpans;
   document.getElementById("ikanbiasa").innerText = ikanbiasa;
+  document.getElementById("ikanlele").innerText = ikanlele;
   document.getElementById("ikanhiu").innerText = ikanhiu;
   document.getElementById("nagaair").innerText = nagaair;
   document.getElementById("luck").innerText = luck;
@@ -357,7 +395,12 @@ function bukaMenu(id) {
     menu.style.display = "none";
   });
 
-  document.getElementById(id).style.display = "block";
+  let menuDipilih = document.getElementById(id);
+
+  if (menuDipilih) {
+    menuDipilih.style.display = "block";
+  }
+
   document.getElementById("pesanMenu").innerText = "";
 }
 
@@ -404,46 +447,65 @@ function upgrade() {
 function jualBiasa() {
   if (ikanbiasa > 0) {
     ikanbiasa--;
-    coins += 15;
-    document.getElementById("pesanMenu").innerText = "Ikan Biasa terjual! +15 Coins";
+    let hasilJual = hitungCoin(15);
+coins += hasilJual;
+    document.getElementById("pesanMenu").innerText =
+  "Ikan Biasa terjual! +" + hasilJual + " Coins";
   } else {
     document.getElementById("pesanMenu").innerText = "Ikan Biasa habis!";
   }
   updateTampilan();
 }
   
-function jualLele(){
+
+function jualLele() {
   if (ikanlele > 0) {
-    ikanlele--
-    coins += 30;
-    document.getElementById("pesanMenu").innerText= "Ikan Lele Terjual! +30 Coins"
+    ikanlele--;
+    let hasilJual = hitungCoin(30);
+    coins += hasilJual;
+
+    document.getElementById("pesanMenu").innerText =
+      "Ikan Lele terjual! +" + hasilJual + " Coins";
   } else {
-    document.getElementById("pesanMenu").innerText= "Ikan Hiu Habis!"
+    document.getElementById("pesanMenu").innerText =
+      "Ikan Lele habis!";
   }
-  updateTampilan()
+
+  updateTampilan();
 }
 
 function jualHiu() {
   if (ikanhiu > 0) {
     ikanhiu--;
-    coins += 50;
-    document.getElementById("pesanMenu").innerText = "Ikan Hiu terjual! +50 Coins";
+    let hasilJual = hitungCoin(50);
+    coins += hasilJual;
+
+    document.getElementById("pesanMenu").innerText =
+      "Ikan Hiu terjual! +" + hasilJual + " Coins";
   } else {
-    document.getElementById("pesanMenu").innerText = "Ikan Hiu habis!";
+    document.getElementById("pesanMenu").innerText =
+      "Ikan Hiu habis!";
   }
+
   updateTampilan();
 }
 
 function jualNaga() {
   if (nagaair > 0) {
     nagaair--;
-    coins += 100;
-    document.getElementById("pesanMenu").innerText = "Naga Air terjual! +100 Coins";
+    let hasilJual = hitungCoin(100);
+    coins += hasilJual;
+
+    document.getElementById("pesanMenu").innerText =
+      "Naga Air terjual! +" + hasilJual + " Coins";
   } else {
-    document.getElementById("pesanMenu").innerText = "Naga Air habis!";
+    document.getElementById("pesanMenu").innerText =
+      "Naga Air habis!";
   }
+
   updateTampilan();
 }
+
 
 // MANCING
 function mulaiMancing(jenis) {
@@ -469,11 +531,22 @@ function mulaiMancing(jenis) {
   document.getElementById("layarMancing").style.display = "block";
 
   setTimeout(function() {
-    let luckEfektif = luck;
+    
+let luckEfektif = luck;
 
-    if (jenis === "bagus") {
-      luckEfektif = luck * 2;
-    }
+// BONUS GLOBAL x2 LUCK
+if (
+  eventGlobal.luck &&
+  eventGlobal.luck.expiresAt > Date.now()
+) {
+  luckEfektif *= eventGlobal.luck.multiplier;
+}
+
+// BONUS UMPAN BAGUS
+if (jenis === "bagus") {
+  luckEfektif *= 2;
+}
+
 
     let bonus = Math.min(luckEfektif - 1, 39);
     let batasBiasa = 70 - (bonus * 2);
@@ -520,6 +593,8 @@ function toggleMusik() {
   let musik = document.getElementById("musik");
   let tombol = document.getElementById("tombolMusik");
 
+  
+  
   if (musikNyala === false) {
     musik.play();
     musikNyala = true;
@@ -542,9 +617,9 @@ let daftarHadiah = {
     luck: 0
   },
 
-  "LUCKYFISH": {
-    coins: 0,
-    luck: 2
+  "JOINMYDISCORD": {
+    coins: 150,
+    luck: 0
   }
 };
 
@@ -594,6 +669,7 @@ function simpanData() {
     umpanb: umpanb,
     umpans: umpans,
     ikanbiasa: ikanbiasa,
+    ikanlele: ikanlele,
     ikanhiu: ikanhiu,
     nagaair: nagaair
   };
@@ -613,14 +689,15 @@ function simpanData() {
   );
 
   if (data !== null) {
-    coins = data.coins;
-    luck = data.luck;
-    umpanb = data.umpanb;
-    umpans = data.umpans;
-    ikanbiasa = data.ikanbiasa;
-    ikanhiu = data.ikanhiu;
-    nagaair = data.nagaair;
-  }
+  coins = data.coins ?? 20;
+  luck = data.luck ?? 1;
+  umpanb = data.umpanb ?? 1;
+  umpans = data.umpans ?? 1;
+  ikanbiasa = data.ikanbiasa ?? 0;
+  ikanlele = data.ikanlele ?? 0;
+  ikanhiu = data.ikanhiu ?? 0;
+  nagaair = data.nagaair ?? 0;
+}
 
   updateTampilan();
 }
@@ -640,6 +717,7 @@ function hapusSave() {
     umpanb = 1;
     umpans = 1;
     ikanbiasa = 0;
+    ikanlele = 0;
     ikanhiu = 0;
     nagaair = 0;
 
@@ -665,7 +743,11 @@ function hapusSave() {
     "Laporkan Bug di Channel DioLardo ya! 👾",
     "Dapatkan Code Di Channel DioLardo! 🎁",
     "Tips : Code bisa kadaluarsa, jadi buruan redeem!⌛",
-    "Legenda mengatakan, bahwa Naga Air itu nyata. 🐉"
+    "Legenda mengatakan, bahwa Naga Air itu nyata. 🐉",
+    "Kalo ini game ada story kek mana ya? 🤔",
+    "Apakah Legenda selalu BENAR? 🤔",
+    "SUBSCRIBE CHANNEL DIOLARDO! 🥳",
+    "Tips : Kalian bisa redeem code di tombol SETTING loh! 💡"
   ];
 
   let acak = Math.floor(
@@ -675,6 +757,196 @@ function hapusSave() {
   document.getElementById("sapaan").innerText =
     daftarSapaan[acak];
 }
+
+  function tampilkanPengumuman(pesan) {
+  let area = document.getElementById("pengumumanGlobal");
+  let teks = document.getElementById("teksBerjalan");
+
+  teks.innerText = pesan;
+  area.style.display = "block";
+
+  setTimeout(function() {
+    area.style.display = "none";
+  }, 10000);
+}
+
+async function kirimPengumuman() {
+  const pesan = document.getElementById("pesanGlobal").value;
+
+  if (!pesan.trim()) {
+    alert("Tulis pesan dulu!");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "/.netlify/functions/admin-event",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + adminPassword
+        },
+        body: JSON.stringify({
+          action: "announcement",
+          text: pesan
+        })
+      }
+    );
+
+    if (!response.ok) {
+      alert("Gagal mengirim pengumuman!");
+      return;
+    }
+
+    alert("Pengumuman berhasil dikirim!");
+    document.getElementById("pesanGlobal").value = "";
+
+  } catch (error) {
+    alert("Koneksi server gagal!");
+  }
+}
+  
+async function aktifkanCoin() {
+  try {
+    const response = await fetch(
+      "/.netlify/functions/admin-event",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + adminPassword
+        },
+        body: JSON.stringify({
+          action: "coin"
+        })
+      }
+    );
+
+    if (!response.ok) {
+      alert("Gagal mengaktifkan x2 Coin!");
+      return;
+    }
+
+    alert("x2 COIN AKTIF SELAMA 3 MENIT! 🪙");
+
+  } catch (error) {
+    alert("Koneksi server gagal!");
+  }
+} 
+
+async function aktifkanLuck() {
+  try {
+    const response = await fetch(
+      "/.netlify/functions/admin-event",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + adminPassword
+        },
+        body: JSON.stringify({
+          action: "luck"
+        })
+      }
+    );
+
+    if (!response.ok) {
+      alert("Gagal mengaktifkan x2 Luck!");
+      return;
+    }
+
+    alert("x2 LUCK AKTIF SELAMA 3 MENIT! 🍀");
+
+  } catch (error) {
+    alert("Koneksi server gagal!");
+  }
+}
+  
+async function stopAllEvent() {
+  const yakin = confirm("Yakin ingin menghentikan semua event?");
+
+  if (!yakin) return;
+
+  try {
+    const response = await fetch(
+      "/.netlify/functions/admin-event",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + adminPassword
+        },
+        body: JSON.stringify({
+          action: "stop"
+        })
+      }
+    );
+
+    if (!response.ok) {
+      alert("Gagal menghentikan event!");
+      return;
+    }
+
+    alert("SEMUA EVENT BERHASIL DIHENTIKAN! 🛑");
+
+  } catch (error) {
+    alert("Koneksi server gagal!");
+  }
+}
+
+let eventGlobal = {};
+let pengumumanTerakhir = "";
+
+async function cekEventGlobal() {
+  try {
+    const response = await fetch(
+      "/.netlify/functions/event",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) return;
+
+    eventGlobal = await response.json();
+
+    // CEK PENGUMUMAN
+    const pengumuman = eventGlobal.announcement;
+    const area = document.getElementById("pengumumanGlobal");
+
+    if (
+      pengumuman &&
+      pengumuman.expiresAt > Date.now()
+    ) {
+      const id = pengumuman.text + pengumuman.expiresAt;
+
+      if (id !== pengumumanTerakhir) {
+        pengumumanTerakhir = id;
+        tampilkanPengumuman(pengumuman.text);
+      }
+    } else {
+      area.style.display = "none";
+      pengumumanTerakhir = "";
+    }
+
+  } catch (error) {
+    console.log("Gagal memeriksa event global");
+  }
+}
+
+cekEventGlobal();
+setInterval(cekEventGlobal, 3000);
+
+function hitungCoin(jumlah) {
+  if (
+    eventGlobal.coin &&
+    eventGlobal.coin.expiresAt > Date.now()
+  ) {
+    return jumlah * eventGlobal.coin.multiplier;
+  }
+
+  return jumlah;
+}
+
   
 </script>
 
@@ -743,7 +1015,7 @@ function hapusSave() {
   <div id="menuToko" class="menu">
     <h1>== TOKO MAKMUR ==</h1>
 
-    <h3>Coins: <span id="coinsToko">Gunakan Coins di menu utama</span></h3>
+    <h3>🪙 Coins: <span id="coinsToko">20</span></h3>
 
     <button onclick="BeliBiasa()">Beli Umpan Biasa (10 Coins)</button>
 
@@ -856,10 +1128,15 @@ function hapusSave() {
     <p>Jual ikan yang sudah kamu dapatkan untuk memperoleh Coins.</p>
 
     <h3>INFO RNG</h3>
-    <p>Ikan Biasa = 80%</p>
-    <p>Ikan Hiu = 18%</p>
-    <p>Naga Air = 2%</p>
-    <p>Umpan Bagus = x2 Luck</p>
+<p>🐟 Ikan Biasa = 70%</p>
+<p>🐠 Ikan Lele = 20%</p>
+<p>🦈 Ikan Hiu = 9%</p>
+<p>🐉 Naga Air = 1%</p>
+<p>✨ Umpan Bagus = x2 Luck</p>
+
+    <h3>GLOBAL EVENT</h3>
+<p>Admin bisa mengaktifkan event x2 Coin dan x2 Luck untuk semua pemain!</p>
+<p>Pengumuman global juga bisa dikirim langsung ke semua pemain.</p>
 
     <h3>SAVE</h3>
     <p>Game ini AUTO SAVE!!!</p>
@@ -899,7 +1176,7 @@ function hapusSave() {
       
       <p>📱 Game Published!!!</p>
       <p>🎣 Sistem Mancing</p>
-      <p>🐟 Sistem Ikan Biasa, Hiu, dan Naga Air</p>
+      <p>🐟 Sistem Ikan Biasa, Ikan Lele, Hiu, dan Naga Air</p>
       <p>🛒 Sistem Toko</p>
       <p>💰 Sistem Jual Ikan</p>
       <p>🎒 Sistem Inventaris</p>
@@ -907,6 +1184,7 @@ function hapusSave() {
       <p>🎁 Sistem Redeem Code</p>
       <p>💾 Sistem Save & Auto Save</p>
       <p>🎵 Musik dan Pengaturan Volume</p>
+      <p>🔨 Admin Abuse (Info di Channel DioLardo)</p>
 
       <h3>🔧 IMPROVEMENTS</h3>
 
@@ -958,8 +1236,41 @@ function hapusSave() {
     TUTUP
   </button>
 </div>
+
+  <div id="adminPanel" style="display:none; padding:20px;">
+
+  <h2>🎮 FISHING RNG ADMIN</h2>
+
+  <h3>1. GLOBAL ANNOUNCEMENT</h3>
+  <textarea id="pesanGlobal"
+    placeholder="Tulis pesan untuk semua pemain...">
+  </textarea>
+  <button onclick="kirimPengumuman()">KIRIM TEKS</button>
+
+  <hr>
+
+  <h3>2. x2 COIN</h3>
+  <button onclick="aktifkanCoin()">
+  AKTIFKAN x2 COIN
+</button>
+
+  <hr>
+
+  <h3>3. x2 LUCK</h3>
+  <button onclick="aktifkanLuck()">
+  AKTIFKAN x2 LUCK
+</button>
+
+  <hr>
+
+  <button onclick="stopAllEvent()">
+  🛑 STOP ALL EVENT
+</button>
+
+</div>
   
 <script>
+  document.getElementById("musik").volume = 0.5;
   loadData();
   ubahSapaan();
 </script>
