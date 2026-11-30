@@ -27,29 +27,55 @@ export default async (req) => {
   try {
     const data = await req.json();
 
-    // LOGIN ADMIN
     if (data.action === "login") {
-      return Response.json({
-        success: true
-      });
+      return Response.json({ success: true });
     }
 
-    // CEK STATUS EVENT
-    if (typeof data.active !== "boolean") {
-      return new Response("Status event tidak valid", {
+    const store = getStore("global-event");
+
+    let event = await store.get("current", {
+      type: "json"
+    }) || {};
+
+    const now = Date.now();
+
+    if (data.action === "announcement") {
+      if (typeof data.text !== "string" ||
+          !data.text.trim()) {
+        return new Response("Pesan kosong", {
+          status: 400
+        });
+      }
+
+      event.announcement = {
+        text: data.text.trim().slice(0, 200),
+        expiresAt: now + 10000
+      };
+
+    } else if (data.action === "coin") {
+      event.coin = {
+        multiplier: 2,
+        expiresAt: now + 180000
+      };
+
+    } else if (data.action === "luck") {
+      event.luck = {
+        multiplier: 2,
+        expiresAt: now + 180000
+      };
+
+    } else if (data.action === "stop") {
+      event.coin = null;
+      event.luck = null;
+      event.announcement = null;
+
+    } else {
+      return new Response("Action tidak dikenal", {
         status: 400
       });
     }
 
-    const event = {
-      active: data.active,
-      title: typeof data.title === "string"
-        ? data.title.slice(0, 80)
-        : "",
-      updatedAt: new Date().toISOString()
-    };
-
-    const store = getStore("global-event");
+    event.updatedAt = new Date().toISOString();
 
     await store.setJSON("current", event);
 
