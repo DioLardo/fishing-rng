@@ -1,3 +1,4 @@
+
 import { getStore } from "@netlify/blobs";
 
 export default async (req) => {
@@ -23,15 +24,17 @@ export default async (req) => {
     });
   }
 
-  const data = await req.json();
-
-if (data.action === "login") {
-  return Response.json({ success: true });
-}
-
   try {
     const data = await req.json();
 
+    // LOGIN ADMIN
+    if (data.action === "login") {
+      return Response.json({
+        success: true
+      });
+    }
+
+    // CEK STATUS EVENT
     if (typeof data.active !== "boolean") {
       return new Response("Status event tidak valid", {
         status: 400
@@ -47,12 +50,14 @@ if (data.action === "login") {
     };
 
     const store = getStore("global-event");
+
     await store.setJSON("current", event);
 
     return Response.json({
       success: true,
       event
     });
+
   } catch {
     return new Response("Data tidak valid", {
       status: 400
