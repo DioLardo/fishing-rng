@@ -1,3 +1,4 @@
+
 import { getStore } from "@netlify/blobs";
 
 export default async () => {
@@ -9,10 +10,15 @@ export default async () => {
   });
 
   return new Response(
-    JSON.stringify(event || { active: false }),
+    JSON.stringify(event || {
+      announcement: null,
+      coin: null,
+      luck: null
+    }),
     {
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store"
       }
     }
   );
