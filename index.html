@@ -267,7 +267,12 @@ button:hover {
   <source src="DawnMusic.mp3" type="audio/mpeg">
 </audio>
   
-  <img src="logo.png" width="300">
+  <img
+  src="logo.png"
+  width="300"
+  onclick="klikLogo()"
+  style="cursor:pointer"
+>
 
 <script>
   document.getElementById("musik").volume = 0.5;
@@ -281,6 +286,54 @@ let ikanlele = 0;
 let ikanhiu = 0;
 let nagaair = 0;
 
+  async function loginAdmin() {
+  let password = document.getElementById("adminPassword").value;
+  let pesan = document.getElementById("adminPesan");
+
+  pesan.innerText = "Memeriksa password...";
+
+  try {
+    let response = await fetch("/.netlify/functions/admin-event", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + password
+      },
+      body: JSON.stringify({ action: "login" })
+    });
+
+    if (!response.ok) {
+      pesan.innerText = "Password salah atau server error!";
+      return;
+    }
+
+    pesan.innerText = "LOGIN BERHASIL! 🎉";
+  } catch (error) {
+    pesan.innerText = "Gagal menghubungi server!";
+  }
+}
+
+  let jumlahKlikLogo = 0;
+let waktuKlikLogo;
+
+function klikLogo() {
+  jumlahKlikLogo++;
+
+  clearTimeout(waktuKlikLogo);
+
+  waktuKlikLogo = setTimeout(function() {
+    jumlahKlikLogo = 0;
+  }, 2000);
+
+  if (jumlahKlikLogo >= 5) {
+    jumlahKlikLogo = 0;
+
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminPassword").value = "";
+    document.getElementById("adminPesan").innerText = "";
+  }
+}
+  
 // UPDATE TAMPILAN
 function updateTampilan() {
   document.getElementById("coins").innerText = coins;
@@ -886,6 +939,26 @@ function hapusSave() {
   <div class="ikan">🐟</div>
   <h3>Menunggu Ikan Menyambar...</h3>
 </div>
+
+<div id="adminLogin" style="display:none; padding:25px;">
+  <h2>🔐 ADMIN LOGIN</h2>
+
+  <input
+    type="password"
+    id="adminPassword"
+    placeholder="Masukkan Password Admin"
+    style="padding:15px; border-radius:10px;"
+  >
+
+  <button onclick="loginAdmin()">LOGIN</button>
+
+  <p id="adminPesan"></p>
+
+  <button onclick="document.getElementById('adminLogin').style.display='none'">
+    TUTUP
+  </button>
+</div>
+  
 <script>
   loadData();
   ubahSapaan();
