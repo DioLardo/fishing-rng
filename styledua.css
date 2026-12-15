@@ -1,0 +1,688 @@
+/* ===== INVENTORY POPUP ===== */
+#menuInventaris.game-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0,0,0,0.85);
+  padding: 10px;
+}
+
+#menuInventaris .game-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 95%;
+  max-width: 700px;
+  height: 80vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(135deg, #241052, #102e68);
+  border: 2px solid #8064ff;
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+  box-shadow: 0 0 25px #5838bd;
+}
+
+#menuInventaris .game-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 15px;
+  background: linear-gradient(90deg, #5425a8, #1556a5);
+  border-bottom: 2px solid #8064ff;
+}
+
+#menuInventaris .game-header h2 {
+  margin: 0;
+}
+
+#menuInventaris .game-header p {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+#menuInventaris .game-close {
+  background: linear-gradient(135deg, #873cff, #315cff);
+  color: white;
+  padding: 12px 17px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+/* ===== PANEL INVENTARIS ===== */
+
+#menuInventaris .inventory-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+#menuInventaris .inventory-items {
+  width: 42%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#menuInventaris .inventory-items h3 {
+  margin-top: 0;
+}
+
+#menuInventaris #daftarInventaris {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+#menuInventaris .inventory-item {
+  background: linear-gradient(145deg, #38206e, #123d78);
+  border: 1px solid #9875ff;
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#menuInventaris .inventory-item img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#menuInventaris .inventory-item h3 {
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+#menuInventaris .inventory-item p {
+  font-size: 11px;
+  margin: 3px 0;
+}
+
+/* ===== PANEL DETAIL ===== */
+
+#menuInventaris .inventory-detail {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 15px 8px;
+  text-align: center;
+
+  background: linear-gradient(145deg, #172c59, #241052);
+  border: 1px solid #8064ff;
+  border-radius: 12px;
+}
+
+#menuInventaris #detailGambar {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#menuInventaris #detailNama {
+  font-size: 20px;
+}
+
+#menuInventaris #detailDeskripsi {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ===== LAYAR HP ===== */
+
+@media(max-width:450px) {
+
+  #menuInventaris .game-window {
+    width: 96%;
+    height: 75vh;
+  }
+
+  #menuInventaris .inventory-content {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  #menuInventaris .inventory-items {
+    width: 42%;
+  }
+
+  #menuInventaris #daftarInventaris {
+    grid-template-columns: 1fr;
+  }
+
+  #menuInventaris .inventory-item img {
+    width: 45px;
+    height: 45px;
+  }
+
+  #menuInventaris .inventory-detail {
+    padding: 10px 5px;
+  }
+
+  #menuInventaris #detailGambar {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+#layarMancing .pancing {
+  display: inline-block !important;
+  animation: goyang 0.5s infinite alternate !important;
+}
+
+@keyframes goyang {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(30deg);
+  }
+}
+
+/* ===== GAME WINDOW UMUM ===== */
+.game-window {
+  width: 95%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #241052, #102e68);
+  border: 2px solid #8064ff;
+  border-radius: 18px;
+  color: white;
+  box-shadow: 0 0 25px #5838bd;
+  margin: auto;
+}
+
+/* ===== GAME HEADER UMUM ===== */
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: linear-gradient(90deg, #5425a8, #1556a5);
+  border-bottom: 2px solid #8064ff;
+  color: white;
+}
+
+.game-header h2 {
+  margin: 0;
+}
+
+.game-header p {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+.game-close {
+  background: linear-gradient(135deg, #873cff, #315cff);
+  color: white;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+/* ===== GAME CONTENT UMUM ===== */
+.game-content {
+  padding: 15px;
+  color: white;
+  overflow-y: auto;
+}
+
+.game-content button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  color: white;
+  font-weight: bold;
+}
+
+/* ===== FIX TAMPILAN TOKO JUAL IKAN ===== */
+#menuJual .jual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#menuJual .jual-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  width: 100%;
+  text-align: left;
+  background: #20265c;
+  border: 1px solid #7256ff;
+  border-radius: 12px;
+}
+
+#menuJual .jual-item > img {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  object-fit: contain;
+}
+
+#menuJual .jual-info {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+#menuJual .jual-info h3 {
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+
+#menuJual .jual-info p {
+  font-size: 11px;
+  margin: 3px 0;
+}
+
+#menuJual .jual-kontrol {
+  width: 105px;
+  min-width: 105px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+}
+
+#menuJual .jual-kontrol > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+#menuJual .jual-kontrol button {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 14px;
+  border-radius: 7px;
+}
+
+#menuJual .jual-kontrol span {
+  min-width: 20px;
+  text-align: center;
+  font-size: 13px;
+}
+
+#menuJual .jual-kontrol > button {
+  width: 100%;
+  height: 30px;
+  font-size: 11px;
+  padding: 3px;
+}
+
+/* INVENTORY GRID */
+#daftarInventaris {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-content: start;
+}
+
+/* KOTAK BARANG */
+#daftarInventaris .inventory-item {
+  width: 100% !important;
+  height: 80px !important;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  padding: 5px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* GAMBAR DI DALAM KOTAK */
+#daftarInventaris .inventory-item img {
+  display: block !important;
+  width: 55px !important;
+  height: 55px !important;
+  object-fit: contain;
+}
+
+/* SEMBUNYIKAN TEKS DI KOTAK */
+#daftarInventaris .inventory-item > div {
+  display: none !important;
+}
+
+/* ===== TOKO - LAYOUT SEPERTI INVENTORY ===== */
+#menuToko.shop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0,0,0,0.85);
+  padding: 10px;
+}
+
+#menuToko .shop-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+  max-width: 700px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #241052, #102e68);
+  border: 2px solid #8064ff;
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+  box-shadow: 0 0 25px #5838bd;
+}
+
+/* HEADER TOKO */
+#menuToko .shop-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: linear-gradient(90deg, #5425a8, #1556a5);
+  border-bottom: 2px solid #8064ff;
+}
+
+#menuToko .shop-close {
+  flex: 0 0 42%;
+  height: 74px;
+  padding: 10px;
+  font-size: 24px;
+  background: linear-gradient(135deg, #873cff, #315cff);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-weight: bold;
+}
+
+#menuToko .shop-header > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+#menuToko .shop-header h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+#menuToko .shop-header p {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+#menuToko .shop-coins {
+  white-space: nowrap;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* PANEL TOKO */
+#menuToko .shop-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+/* DAFTAR PRODUK */
+#menuToko .shop-list {
+  width: 42%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+/* KOTAK PRODUK PERSEGI */
+#menuToko .shop-item {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(145deg, #38206e, #123d78);
+  border: 1px solid #9875ff;
+  border-radius: 12px;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#menuToko .shop-item img {
+  width: 65px;
+  height: 65px;
+  max-width: 85%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#menuToko .shop-item p {
+  font-size: 11px;
+  margin: 0;
+}
+
+/* DETAIL PRODUK */
+#menuToko .shop-detail {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 15px 8px;
+  text-align: center;
+  background: linear-gradient(145deg, #172c59, #241052);
+  border: 1px solid #8064ff;
+  border-radius: 12px;
+}
+
+#menuToko #gambarProduk {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#menuToko .shop-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#menuToko .shop-buy {
+  width: 90%;
+  max-width: 250px;
+}
+
+/* LAYAR HP */
+@media(max-width:450px) {
+  #menuToko .shop-window {
+    width: 96%;
+    height: 75vh;
+  }
+
+  #menuToko .shop-content {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  #menuToko .shop-list {
+    width: 42%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #menuToko .shop-item img {
+    width: 48px;
+    height: 48px;
+  }
+
+  #menuToko .shop-item p {
+    font-size: 10px;
+  }
+
+  #menuToko .shop-detail {
+    padding: 10px 5px;
+  }
+
+  #menuToko #gambarProduk {
+    width: 85px;
+    height: 85px;
+  }
+
+  #menuToko .shop-close {
+    flex-basis: 38%;
+    height: 65px;
+  }
+
+  #menuToko .shop-header {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  #menuToko .shop-header h2 {
+    font-size: 21px;
+  }
+
+  #menuToko .shop-coins {
+    font-size: 12px;
+  }
+}
+
+#menuToko .shop-header > div:nth-child(2) {
+  flex: 1;
+  text-align: center;
+}
+
+#menuToko .shop-coins {
+  margin-top: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* ===== ANIMASI MANCING ===== */
+#layarMancing {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #183d63, #081322);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.areaAnimasi {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ikanTerbang {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+}
+
+.ikanTerbang img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.animasi-terbang {
+  animation: ikanTerbang 2.6s ease-in-out forwards;
+}
+
+@keyframes ikanTerbang {
+  0% {
+    transform: translateY(130px) scale(.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-55px, -90px) scale(1.1) rotate(360deg);
+  }
+  65% {
+    transform: translate(55px, -120px) rotate(720deg);
+  }
+  85% {
+    transform: translateY(-20px) rotate(900deg);
+  }
+  100% {
+    transform: translateY(130px) scale(.5) rotate(1080deg);
+    opacity: 0;
+  }
+}
+
+#efekLedakan {
+  display: none;
+  font-size: 90px;
+}
+
+#hasilAnimasi {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#hasilAnimasi img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+#tombolSkip {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #087bff, #873cff);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
