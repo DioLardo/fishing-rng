@@ -1,0 +1,1340 @@
+
+/* =================================
+   FISHING RNG - MAIN STYLE
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #101d30;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 10px;
+}
+
+/* =================================
+   LOGO DAN JUDUL
+================================= */
+
+img {
+  display: block;
+  margin: auto;
+  width: 300px;
+}
+
+.logo-game {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 8px auto;
+  cursor: pointer;
+}
+
+.judul-game {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 8px 0 3px;
+  background: linear-gradient(90deg, #39baff, #a66aff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px #398cff66);
+}
+
+.subjudul-game {
+  color: #91baff;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  margin-top: 0;
+}
+
+/* =================================
+   TOMBOL UMUM
+================================= */
+
+button {
+  width: 88%;
+  padding: 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #087bff, #873cff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px #087bff44;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(0.97);
+  filter: brightness(1.2);
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+/* =================================
+   MENU UTAMA
+================================= */
+
+#menuUtama {
+  padding: 10px 0;
+}
+
+#menuUtama h1 {
+  margin: 10px 0;
+}
+
+#menuUtama h2 {
+  margin: 12px 0;
+}
+
+#menuUtama h4 {
+  margin: 10px 0;
+}
+
+#menuUtama p {
+  margin: 8px 0;
+}
+
+.versi-game {
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+/* =================================
+   INFO COINS DAN LUCK
+================================= */
+
+.info-game {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 480px;
+  margin: 15px auto;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #1c385b, #30245c);
+  border: 2px solid #477de0;
+  border-radius: 15px;
+  padding: 8px 10px;
+  width: 100px;
+  height: 60px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.status-icon {
+  font-size: 25px;
+}
+
+.status-card h2 {
+  margin: 4px 0;
+  color: white;
+  font-size: 16px;
+}
+
+.status-card small,
+.hasil-card small {
+  color: #a9caff;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.hasil-card {
+  width: 100%;
+  background: #1b2e49;
+  border: 2px solid #477de0;
+  border-radius: 15px;
+  padding: 10px;
+}
+
+.hasil-card h2 {
+  font-size: 16px;
+  color: #8fc6ff;
+  margin-bottom: 5px;
+}
+
+/* =================================
+   STOK UMPAN
+================================= */
+
+.baris-umpan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* =================================
+   SUSUNAN TOMBOL MENU UTAMA
+================================= */
+
+.tombol-kecil,
+.tombol-bawah {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  max-width: 300px;
+  margin: 15px auto;
+}
+
+.tombol-kecil button,
+.tombol-bawah button {
+  width: 135px;
+  height: 48px;
+  min-height: 48px;
+  padding: 6px;
+  font-size: 13px;
+}
+
+.tombol-utama {
+  display: flex;
+  flex-direction: column;
+  max-width: 300px;
+  gap: 9px;
+  margin: 15px auto;
+}
+
+.tombol-utama button {
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  padding: 8px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#menuUtama button {
+  background: linear-gradient(110deg, #087bff, #8435f5);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px #075bff55;
+}
+
+/* =================================
+   MENU DAN AREA
+================================= */
+
+#menuArea {
+  display: none;
+}
+
+.menu {
+  display: none;
+  padding-top: 40px;
+}
+
+.menu h1,
+.menu h2 {
+  color: #75baff;
+  text-shadow: 0 0 12px #087bff66;
+}
+
+.menu button,
+#layarMancing button {
+  background: linear-gradient(110deg, #087bff, #8435f5);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 15px 20px;
+  margin: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px #075bff55;
+}
+
+.menu input,
+.menu textarea {
+  background: #172b45;
+  color: white;
+  border: 2px solid #477de0;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+/* =================================
+   KARTU PILIHAN UMPAN
+================================= */
+
+.pilihanUmpan {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.kartuUmpan {
+  width: 110px;
+  min-height: 160px;
+  background: linear-gradient(145deg, #1b3455, #30245c);
+  border: 2px solid #477de0;
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 5px 15px #0005;
+}
+
+.kartuUmpan:active {
+  transform: scale(0.9);
+}
+
+.kartuUmpan img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.kartuUmpan h3 {
+  margin: 5px 0;
+  color: white;
+}
+
+.kartuUmpan p {
+  margin: 4px 0;
+  color: #dcecff;
+  font-size: 12px;
+}
+
+/* =================================
+   ANIMASI MANCING
+================================= */
+
+#layarMancing {
+  display: none;
+  text-align: center;
+  padding-top: 100px;
+}
+
+.pancing {
+  display: inline-block;
+  font-size: 90px;
+  animation: goyang 0.3s infinite alternate;
+}
+
+.ikan {
+  font-size: 60px;
+  animation: berenang 1.5s infinite alternate;
+}
+
+.animasiUmpan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+}
+
+#gambarUmpan {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  animation: umpanGerak 1s infinite alternate;
+}
+
+@keyframes goyang {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
+
+@keyframes berenang {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(40px); }
+}
+
+@keyframes umpanGerak {
+  from { transform: translateY(0) rotate(-8deg); }
+  to { transform: translateY(-15px) rotate(8deg); }
+}
+
+/* =================================
+   REDEEM CENTER
+================================= */
+
+.redeem-card {
+  background: linear-gradient(145deg, #192d4b, #101b2d);
+  border: 2px solid #2879ff;
+  border-radius: 20px;
+  padding: 25px 15px;
+  margin: 25px 10px;
+  box-shadow: 0 0 15px #087bff55;
+}
+
+.redeem-icon {
+  font-size: 55px;
+  margin-bottom: 5px;
+}
+
+.redeem-card h2 {
+  color: #55baff;
+  margin: 5px 0;
+  font-size: 25px;
+}
+
+.redeem-card p {
+  color: #b9cce5;
+  font-size: 14px;
+}
+
+.redeem-card input {
+  width: 85%;
+  padding: 15px;
+  margin: 15px 0;
+  border: 2px solid #368cff;
+  border-radius: 12px;
+  background: #0b1729;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  outline: none;
+}
+
+.redeem-card input:focus {
+  border-color: #a45bff;
+  box-shadow: 0 0 10px #914dff;
+}
+
+.redeem-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #087bff, #873cff);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.redeem-button:active {
+  transform: scale(0.97);
+}
+
+.hasil-redeem {
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* =================================
+   UPDATE CENTER
+================================= */
+
+.update-card {
+  background: linear-gradient(145deg, #192d4b, #101b2d);
+  border: 2px solid #2879ff;
+  border-radius: 20px;
+  padding: 20px 15px;
+  margin: 20px 10px;
+  box-shadow: 0 0 15px #087bff55;
+}
+
+.update-icon {
+  font-size: 50px;
+}
+
+.update-card h2 {
+  color: #55baff;
+}
+
+.update-card > p {
+  color: #b9cce5;
+}
+
+.update-version {
+  background: linear-gradient(90deg, #087bff, #873cff);
+  border-radius: 12px;
+  padding: 10px;
+  margin: 20px 0;
+}
+
+.update-version h2 {
+  color: white;
+  margin: 5px;
+}
+
+.update-version p {
+  color: #e4d8ff;
+  margin: 5px;
+}
+
+.update-content {
+  background: #0b1729;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: left;
+}
+
+.update-content h3 {
+  color: #55baff;
+  border-bottom: 1px solid #2879ff;
+  padding-bottom: 8px;
+  margin-top: 20px;
+}
+
+.update-content p {
+  color: #d5e5ff;
+  font-size: 14px;
+  margin: 13px 0;
+}
+
+.update-footer {
+  color: #55baff !important;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* =================================
+   YOUTUBE
+================================= */
+
+.youtube-link {
+  display: inline-block;
+  margin-top: 15px;
+}
+
+.youtube-icon {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  transition: 0.2s;
+}
+
+.youtube-icon:active {
+  transform: scale(0.85);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 35px;
+  margin: 15px auto;
+}
+
+.social-item {
+  text-align: center;
+}
+
+.social-item p {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.social-icon {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  transition: 0.2s;
+}
+
+.social-item a:active .social-icon {
+  transform: scale(0.85);
+}
+
+.gambar-ikan {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+
+/* SHOP SYSTEM */
+
+.shop-layout {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+}
+
+
+.shop-items {
+  display: grid;
+  grid-template-columns: repeat(2, 85px);
+  gap: 8px;
+  justify-content: center;
+  align-content: start;
+  flex: 1;
+}
+
+.shop-item {
+  width: 85px;
+  height: 105px;
+  background: #080d12;
+  border: 1px solid #56336b;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.shop-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.shop-item h3 {
+  font-size: 11px;
+  margin: 4px 0;
+}
+
+.shop-item p {
+  font-size: 10px;
+  margin: 2px 0;
+}
+
+
+.shop-item:active {
+  transform: scale(0.95);
+}
+
+.shop-item img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.shop-detail {
+  width: 40%;
+  min-width: 130px;
+  background: #080d12;
+  border: 2px solid #777;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.shop-detail img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.shop-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.shop-quantity button {
+  width: 35px;
+  padding: 8px;
+}
+
+#pesanBeli {
+  color: #00ff66;
+  font-weight: bold;
+}
+
+@media (max-width: 450px) {
+  .shop-layout {
+    gap: 6px;
+  }
+
+  .shop-detail {
+    width: 40%;
+    min-width: 110px;
+    padding: 6px;
+  }
+
+  .shop-item img {
+    width: 55px;
+    height: 55px;
+  }
+}
+
+/* =========================
+   POPUP TOKO
+========================= */
+
+#menuToko.shop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px;
+}
+
+.shop-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: min(95%, 650px);
+  height: min(80vh, 520px);
+
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(135deg, #24104f, #102d68);
+  border: 2px solid #8065ff;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.shop-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px;
+  background: linear-gradient(90deg, #5725a8, #174b9b);
+  border-bottom: 2px solid #8065ff;
+}
+
+.shop-header h2 {
+  margin: 0;
+}
+
+.shop-header p {
+  margin: 3px 0 0;
+  font-size: 10px;
+  color: #c9c9ff;
+}
+
+.shop-close {
+  width: 35px;
+  height: 35px;
+  background: #a52d65;
+  border: 1px solid #ff8ac1;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+}
+
+.shop-coins {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* BAGIAN ISI */
+
+.shop-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+/* DAFTAR BARANG - BISA SCROLL */
+
+.shop-list {
+  width: 48%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+  padding-right: 5px;
+}
+
+/* KARTU BARANG */
+
+.shop-item {
+  background: linear-gradient(145deg, #34206e, #164a83);
+  border: 1px solid #8b72ff;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.shop-item:active {
+  transform: scale(0.94);
+}
+
+.shop-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.shop-item p {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.shop-item small {
+  color: #ffe477;
+}
+
+/* DETAIL BARANG - TETAP */
+
+.shop-detail {
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(160deg, #172c65, #38206e);
+  border: 1px solid #8b72ff;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.shop-detail h3 {
+  font-size: 15px;
+  margin: 7px 0;
+}
+
+.shop-detail img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.shop-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.shop-quantity button {
+  width: 32px;
+  padding: 6px;
+}
+
+.shop-buy {
+  width: 90%;
+  background: linear-gradient(90deg, #813cff, #168bff);
+  border: 1px solid #b8a2ff;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  padding: 9px;
+}
+
+#pesanBeli {
+  font-size: 11px;
+  color: #72ffad;
+}
+
+/* LAYAR HP */
+
+@media (max-width: 450px) {
+  .shop-window {
+    width: 96%;
+    height: 75vh;
+  }
+
+  .shop-content {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .shop-list {
+    gap: 6px;
+  }
+
+  .shop-item {
+    padding: 5px;
+  }
+
+  .shop-item img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .shop-item p {
+    font-size: 10px;
+  }
+
+  .shop-detail {
+    padding: 5px;
+  }
+
+  .shop-detail img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .shop-detail h3 {
+    font-size: 12px;
+  }
+}
+
+/* ===== TOKO POPUP ===== */
+
+#menuToko.shop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px;
+}
+
+.shop-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 95%;
+  max-width: 650px;
+  height: 80vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(135deg, #241052, #102e68);
+  border: 2px solid #8064ff;
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+  box-shadow: 0 0 25px #5838bd;
+}
+
+/* HEADER */
+
+.shop-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: linear-gradient(90deg, #5425a8, #1556a5);
+  border-bottom: 2px solid #8064ff;
+}
+
+.shop-header h2 {
+  margin: 0;
+}
+
+.shop-header p {
+  margin: 3px 0 0;
+  font-size: 10px;
+}
+
+.shop-close {
+  background: #d93655;
+  color: white;
+  padding: 8px 13px;
+  border-radius: 8px;
+}
+
+.shop-coins {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* BAGIAN ISI */
+
+.shop-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+/* DAFTAR BARANG */
+
+.shop-list {
+  width: 48%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding-right: 4px;
+}
+
+.shop-item {
+  background: linear-gradient(145deg, #38206e, #123d78);
+  border: 1px solid #9875ff;
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.shop-item:active {
+  transform: scale(0.94);
+}
+
+.shop-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.shop-item p {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.shop-item small {
+  color: #ffe58a;
+}
+
+/* DETAIL BARANG */
+
+.shop-detail {
+  width: 52%;
+  min-width: 0;
+  flex-shrink: 0;
+
+  background: linear-gradient(160deg, #172d65, #30205d);
+  border: 1px solid #8064ff;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.shop-detail h3 {
+  font-size: 15px;
+  margin: 7px 0;
+}
+
+.shop-detail img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.shop-detail p {
+  font-size: 12px;
+  margin: 7px 0;
+}
+
+.shop-quantity {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 8px 0;
+}
+
+.shop-quantity button {
+  width: 35px;
+  padding: 7px;
+  background: #6944c9;
+  color: white;
+}
+
+.shop-buy {
+  width: 90%;
+  background: linear-gradient(90deg, #873cff, #167bff);
+  color: white;
+  font-weight: bold;
+  border: 1px solid #b99aff;
+}
+
+.shop-detail button {
+  margin: 4px;
+}
+
+/* HP */
+
+@media (max-width: 450px) {
+  .shop-window {
+    width: 96%;
+    height: 75vh;
+  }
+
+  .shop-content {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .shop-list {
+    width: 46%;
+    gap: 6px;
+  }
+
+  .shop-detail {
+    width: 54%;
+    padding: 6px;
+  }
+
+  .shop-item img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .shop-detail img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .shop-detail h3 {
+    font-size: 13px;
+  }
+}
+
+/* ===== POPUP MENU MANCING ===== */
+#menuMancing.game-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px;
+}
+
+#menuMancing .game-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 95%;
+  max-width: 650px;
+  height: 80vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(135deg, #241052, #102e68);
+  border: 2px solid #8064ff;
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+
+  box-shadow: 0 0 25px #5838bd;
+}
+
+/* HEADER */
+#menuMancing .game-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 15px;
+  background: linear-gradient(90deg, #5425a8, #1556a5);
+  border-bottom: 2px solid #8064ff;
+}
+
+#menuMancing .game-header h2 {
+  margin: 0;
+}
+
+#menuMancing .game-header p {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+#menuMancing .game-close {
+  background: linear-gradient(135deg, #873cff, #315cff);
+  color: white;
+  padding: 12px 17px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+/* ISI POPUP */
+#menuMancing .game-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* GRID UMPAN */
+#menuMancing .pilihanUmpan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#menuMancing .kartuUmpan {
+  background: linear-gradient(145deg, #38206e, #123d78);
+  border: 1px solid #9875ff;
+  border-radius: 12px;
+  padding: 12px 5px;
+  text-align: center;
+  color: white;
+}
+
+#menuMancing .kartuUmpan img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#menuMancing .kartuUmpan:active {
+  transform: scale(0.95);
+}
+
+/* HP */
+@media (max-width: 450px) {
+  #menuMancing .game-window {
+    width: 96%;
+    height: 75vh;
+  }
+
+  #menuMancing .kartuUmpan img {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* ===== POPUP MENU JUAL ===== */
+#menuJual.game-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px;
+}
+
+#menuJual .game-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 95%;
+  max-width: 650px;
+  height: 80vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(135deg, #241052, #102e68);
+  border: 2px solid #8064ff;
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+
+  box-shadow: 0 0 25px #5838bd;
+}
+
+/* HEADER */
+#menuJual .game-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 15px;
+  background: linear-gradient(90deg, #5425a8, #1556a5);
+  border-bottom: 2px solid #8064ff;
+}
+
+#menuJual .game-header h2 {
+  margin: 0;
+}
+
+#menuJual .game-header p {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+#menuJual .game-close {
+  background: linear-gradient(135deg, #873cff, #315cff);
+  color: white;
+  padding: 12px 17px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+/* ISI POPUP */
+#menuJual .game-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* KARTU IKAN */
+#menuJual .pilihanUmpan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#menuJual .kartuUmpan {
+  background: linear-gradient(145deg, #38206e, #123d78);
+  border: 1px solid #9875ff;
+  border-radius: 12px;
+  padding: 12px 5px;
+  text-align: center;
+  color: white;
+}
+
+#menuJual .kartuUmpan img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+#menuJual .kartuUmpan button {
+  background: linear-gradient(90deg, #873cff, #167bff);
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 9px 20px;
+}
+
+#menuJual .kartuUmpan button:active {
+  transform: scale(0.93);
+}
+
+/* HP */
+@media (max-width: 450px) {
+  #menuJual .game-window {
+    width: 96%;
+    height: 75vh;
+  }
+
+  #menuJual .kartuUmpan img {
+    width: 70px;
+    height: 70px;
+  }
+}
